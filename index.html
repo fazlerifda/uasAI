@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateFlow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginView" class="login">
+  <form id="loginForm" class="login-box" novalidate>
+    <h1>GateFlow</h1>
+    <p class="muted">Masuk sebagai petugas</p>
+    <label>Username<input id="lUser" autocomplete="username" required></label>
+    <label>Password
+      <span class="password-field">
+        <input id="lPass" type="password" autocomplete="current-password" required>
+        <button class="password-toggle" id="togglePassword" type="button" aria-label="Lihat password" aria-controls="lPass" aria-pressed="false">
+          <svg id="passwordHiddenIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="passwordVisibleIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="m3 3 18 18"/><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.4 3.8-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </span>
+    </label>
+    <p class="error" id="lErr"></p>
+    <button class="btn primary" type="submit">Masuk</button>
+  </form>
+</section>
+
+<!-- APLIKASI -->
+<div id="appView" hidden>
+  <header class="top">
+    <strong id="title">Dashboard</strong>
+    <span class="user-actions"><span id="who" class="muted"></span><button class="btn logout" id="logoutBtn" type="button">Log out</button></span>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="v-dashboard" class="view">
+      <div class="stats">
+        <div class="stat"><b id="sAktif">0</b><span>Di depo</span></div>
+        <div class="stat"><b id="sMasuk">0</b><span>Total masuk</span></div>
+        <div class="stat"><b id="sKeluar">0</b><span>Total keluar</span></div>
+        <div class="stat"><b id="sHari">0</b><span>Masuk hari ini</span></div>
+      </div>
+      <h2>Aktivitas terbaru</h2>
+      <div id="recent" class="list"></div>
+    </section>
+
+    <!-- Input -->
+    <section id="v-masuk" class="view" hidden>
+      <form id="formMasuk" class="card" novalidate>
+        <label>No. kontainer<input name="noKontainer" placeholder="MSKU1234567" maxlength="11" autocapitalize="characters"><small class="err"></small></label>
+        <label>Plat truk<input name="plat" placeholder="DA 1234 AB" autocapitalize="characters"><small class="err"></small></label>
+        <label>Nama sopir<input name="sopir"><small class="err"></small></label>
+        <label>Ukuran
+          <select name="ukuran"><option value="">Pilih ukuran</option><option>20 ft</option><option>40 ft</option><option>40 ft HC</option></select><small class="err"></small></label>
+        <label>Isi barang<input name="isi" placeholder="Contoh: batu bara, sawit"><small class="err"></small></label>
+        <label>No. segel<input name="segel"><small class="err"></small></label>
+        <label class="photo">Foto segel / kontainer
+          <input type="file" name="foto" accept="image/*" capture="environment"><img class="preview" alt="" hidden></label>
+        <button class="btn primary" type="submit">Simpan kontainer masuk</button>
+      </form>
+    </section>
+
+    <!-- Output -->
+    <section id="v-keluar" class="view" hidden>
+      <form id="formKeluar" class="card" novalidate>
+        <label>Kontainer yang keluar
+          <select name="noKontainer" id="selAktif"></select><small class="err"></small></label>
+        <label>Plat truk pengangkut<input name="plat" placeholder="DA 1234 AB" autocapitalize="characters"><small class="err"></small></label>
+        <label>Nama sopir<input name="sopir"><small class="err"></small></label>
+        <label>Tujuan<input name="tujuan" placeholder="Contoh: Pelabuhan Trisakti"><small class="err"></small></label>
+        <label>No. segel keluar<input name="segel"><small class="err"></small></label>
+        <label class="photo">Foto segel / kontainer
+          <input type="file" name="foto" accept="image/*" capture="environment"><img class="preview" alt="" hidden></label>
+        <button class="btn primary" type="submit">Simpan kontainer keluar</button>
+      </form>
+      <section class="active-manager">
+        <h2>Kelola kontainer aktif</h2>
+        <p class="muted">Kontainer yang dihapus akan diarsipkan dan tetap tersimpan di History.</p>
+        <div id="activeList" class="list"></div>
+        <form id="editAktifForm" class="card" novalidate hidden>
+          <input type="hidden" name="id">
+          <h2>Edit data kontainer</h2>
+          <label>No. kontainer<input name="noKontainer" maxlength="11" autocapitalize="characters"><small class="err"></small></label>
+          <label>Plat truk<input name="plat" placeholder="DA 1234 AB" autocapitalize="characters"><small class="err"></small></label>
+          <label>Nama sopir<input name="sopir"><small class="err"></small></label>
+          <label>Ukuran
+            <select name="ukuran"><option value="">Pilih ukuran</option><option>20 ft</option><option>40 ft</option><option>40 ft HC</option></select><small class="err"></small></label>
+          <label>Isi barang<input name="isi"><small class="err"></small></label>
+          <label>No. segel<input name="segel"><small class="err"></small></label>
+          <label class="photo">Ganti foto bukti (opsional)
+            <input type="file" name="foto" accept="image/*" capture="environment"><img class="preview" alt="" hidden></label>
+          <p id="editFotoCurrent" class="muted"></p>
+          <div class="edit-actions">
+            <button class="btn primary" type="submit">Simpan perubahan</button>
+            <button class="btn secondary" id="cancelEditAktif" type="button">Batal</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <!-- History -->
+    <section id="v-history" class="view" hidden>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Cari no. kontainer / plat / sopir">
+        <div class="seg" id="seg">
+          <button class="on" data-f="all">Semua</button>
+          <button data-f="Masuk">Masuk</button>
+          <button data-f="Keluar">Keluar</button>
+        </div>
+      </div>
+      <div id="hist" class="list"></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-v="dashboard" class="on">Dashboard</button>
+    <button data-v="masuk">Input</button>
+    <button data-v="keluar">Output</button>
+    <button data-v="history">History</button>
+  </nav>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="loading" hidden><div class="spin"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
